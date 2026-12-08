@@ -1,0 +1,91 @@
+{
+  "schema": "artifact-snapshot/v1",
+  "label": "B",
+  "branch": "run-b",
+  "base_branch": "main",
+  "base_commit": "1a1a6c8cb65ccc032d131b6dfbbbcccb65e653af",
+  "environment_snapshot": "snapshots/environment/env-snapshot.json",
+  "environment_blob": "714e580f9475a4112a6d92e62578b54ec03bbadb",
+  "repo": "736242160/AB",
+  "file_count": 12,
+  "artifact_hash": "b76e851f500c28b09934823267c99a48c38fb2d020a4f1c62ee4946807332238",
+  "archive": "artifact-B.zip",
+  "environment_fingerprint": "c76de181e846c9e922c54a541825deb9d5fcb49847dd751bc1e5607412b881a6",
+  "project_dependencies": {
+    "fingerprint": "56b6f8307dcd4cc54a80929a79d0276934bf20038140d78880775bd276a77c9a",
+    "files": {
+      "package-lock.json": "98dfc24dcd39d9e5e96188de477780e4f2340697efa9042460c9ee9b4e5cee3c",
+      "pnpm-lock.yaml": null,
+      "yarn.lock": null,
+      "requirements.txt": null,
+      "poetry.lock": null,
+      "Pipfile.lock": null,
+      "go.sum": null,
+      "Cargo.lock": null,
+      "packages.lock.json": null,
+      "composer.lock": null
+    }
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "size": 381,
+      "sha256": "98ae3b62afc1b4e36b2dc4afdeecdfeee9429cbdfb5f1c5e16093b09bd036fdf"
+    },
+    {
+      "path": "package.json",
+      "size": 674,
+      "sha256": "b60abbf70bcd71f25e33764732fcf71fb389e43792c2e2a5f5d6b0a1ffe3de23"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 62511,
+      "sha256": "98dfc24dcd39d9e5e96188de477780e4f2340697efa9042460c9ee9b4e5cee3c"
+    },
+    {
+      "path": "vite.config.js",
+      "size": 1275,
+      "sha256": "e12256853984786f513b0e45a2e02559d181a106b9aeec80140c3291998cf4e4"
+    },
+    {
+      "path": "README.md",
+      "size": 4339,
+      "sha256": "214066d24a7bff1923401488f4881ef2e000d7326c9bb867795c640771fe49fb"
+    },
+    {
+      "path": "src/App.jsx",
+      "size": 77380,
+      "sha256": "866b9e337ff2bf1f8c00d1adb5aca4e02f97b07c6531a951d77d6aa56c91941c"
+    },
+    {
+      "path": "src/main.jsx",
+      "size": 246,
+      "sha256": "206b738070147172e2f5c78aeff3be5bedfcfb8ed59bb63a6ff025d700afc008"
+    },
+    {
+      "path": "src/styles.css",
+      "size": 60983,
+      "sha256": "27747a55ea85102331f249856297cf3c20770a5ab68e6e2154fdb854187b4d34"
+    },
+    {
+      "path": "standalone/index.html",
+      "size": 270829,
+      "sha256": "48e6040fde567eae5d9ec43947a7227fe510a5beec85ff83b1ada87a77cc0f16"
+    },
+    {
+      "path": "docs/schema.md",
+      "size": 3003,
+      "sha256": "efc1616f6afd18e65dbb39526ed985549bc451ce603be2094a3680508123db3b"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "size": 3068,
+      "sha256": "e590516a6c8bc5c1f6c4938b2b1d1167de3a39fb0ccdab208207ff61f408c988"
+    },
+    {
+      "path": "docs/runbook.md",
+      "size": 4070,
+      "sha256": "fe10d9969a03b0eb3f75d0a334df7aaf8165cef7091cfe19118910971e2435fa"
+    }
+  ]
+}

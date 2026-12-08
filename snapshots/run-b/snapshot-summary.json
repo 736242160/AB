@@ -1,0 +1,14 @@
+{
+  "schema": "snapshot-summary/v1",
+  "label": "B",
+  "environment_fingerprint": "c76de181e846c9e922c54a541825deb9d5fcb49847dd751bc1e5607412b881a6",
+  "environment_snapshot": "../environment/env-snapshot.json",
+  "artifact_hash": "b76e851f500c28b09934823267c99a48c38fb2d020a4f1c62ee4946807332238",
+  "artifact_manifest": "artifact-manifest.json",
+  "artifact_archive": "artifact-B.zip",
+  "branch": "run-b",
+  "base_branch": "main",
+  "base_commit": "1a1a6c8cb65ccc032d131b6dfbbbcccb65e653af",
+  "environment_blob": "714e580f9475a4112a6d92e62578b54ec03bbadb",
+  "repo": "736242160/AB"
+}
