@@ -1,0 +1,26 @@
+{
+  "schema": "env-snapshot/v1",
+  "shared": true,
+  "first_captured_at": "2026-12-08T05:45:02.299342Z",
+  "first_captured_at_local": "2026-12-08T13:45:02.299375+08:00",
+  "host": {
+    "schema": "env-snapshot/v1",
+    "os": "Microsoft Windows 26200.9974",
+    "os_architecture": "X64",
+    "process_arch": "X64",
+    "powershell": "5.1.26100.9818",
+    "tools": {
+      "git": "git version 2.55.0.windows.3",
+      "gh": "gh version 2.101.0 (2026-09-15)",
+      "node": "v22.23.4",
+      "npm": "10.9.9",
+      "python": "Python 3.13.14",
+      "pip": "pip 26.1.2 from C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\versions\\3.13.12\\Lib\\site-packages\\pip (python 3.13)",
+      "dotnet": null,
+      "go": null,
+      "java": null,
+      "docker": "Docker version 29.8.0, build 88096ef"
+    }
+  },
+  "environment_fingerprint": "c76de181e846c9e922c54a541825deb9d5fcb49847dd751bc1e5607412b881a6"
+}
