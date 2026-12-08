@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <title>栖野营地 · 预约与到店管理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.4 3.6C13 3.4 5 6.3 4.4 13.4c-.2 2.7 1.7 5.1 4.4 5.2 7.1.3 10.7-7.1 11.6-15Z"/><path d="M4.5 20c1.8-5.3 5.5-8.3 10.7-10.4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></symbol>
+    <symbol id="i-arrival" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9"/><path d="M9 9h6M9 12h3"/><path d="M8 19v2M16 19v2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17 14c2.3.5 4 2.6 4 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/><path d="M9 14c.3 1.5 1.4 2.5 3 2.5"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/></symbol>
+    <symbol id="i-trailer" viewBox="0 0 24 24"><path d="M3 16h14V8H3v8ZM17 18h4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M7 8V5h7v3"/></symbol>
+    <symbol id="i-toilet" viewBox="0 0 24 24"><path d="M5 4h8v7H5zM9 11v10M5 17h8"/><path d="M16 4h3v9h-3zM16 13l-1 8M19 13l1 8"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h5a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8h5"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><svg><use href="#i-leaf"></use></svg></div>
+        <div>
+          <div class="brand-name">栖野营地</div>
+          <div class="brand-sub">Q I Y E &nbsp; C A M P</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item" data-page="overview">
+          <svg><use href="#i-home"></use></svg>
+          <span>运营概览</span>
+        </button>
+        <button class="nav-item active" data-page="map">
+          <svg><use href="#i-grid"></use></svg>
+          <span>营位图</span>
+          <span class="nav-badge" id="availableNavBadge">8</span>
+        </button>
+        <button class="nav-item" data-page="arrivals">
+          <svg><use href="#i-arrival"></use></svg>
+          <span>到店管理</span>
+          <span class="nav-dot" id="arrivalNavDot"></span>
+        </button>
+        <button class="nav-item" data-page="reservations">
+          <svg><use href="#i-calendar"></use></svg>
+          <span>预约记录</span>
+        </button>
+        <button class="nav-item" data-page="guests">
+          <svg><use href="#i-users"></use></svg>
+          <span>住客档案</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-weather">
+        <div class="weather-icon"><svg><use href="#i-sun"></use></svg></div>
+        <div>
+          <div class="weather-temp">14°</div>
+          <div class="weather-text">晴 · 适合露营</div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="settingsBtn">
+          <svg><use href="#i-settings"></use></svg>
+          <span>营地设置</span>
+        </button>
+        <div class="operator">
+          <div class="operator-avatar">林</div>
+          <div class="operator-copy">
+            <strong>林屿</strong>
+            <span>营地主理人</span>
+          </div>
+          <button class="icon-btn subtle" aria-label="更多"><svg><use href="#i-more"></use></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div>
+            <p class="eyebrow" id="pageEyebrow">周二 · 12月8日</p>
+            <h1 id="pageTitle">营位图</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="搜索" id="globalSearchBtn"><svg><use href="#i-search"></use></svg></button>
+          <button class="icon-btn notification-btn" aria-label="通知"><svg><use href="#i-arrival"></use></svg><span></span></button>
+          <div class="topbar-divider"></div>
+          <button class="btn btn-ghost" id="waitlistTopBtn">
+            <svg><use href="#i-users"></use></svg>
+            满位候补
+          </button>
+          <button class="btn btn-primary" id="newReservationTopBtn">
+            <svg><use href="#i-plus"></use></svg>
+            新建预约
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-map">
+          <div class="map-controls">
+            <div class="date-control">
+              <span class="control-label">查看日期</span>
+              <div class="date-picker-wrap">
+                <svg><use href="#i-calendar"></use></svg>
+                <input type="date" id="availabilityDate" aria-label="选择查看日期">
+                <span id="dateLabel" class="date-label"></span>
+              </div>
+            </div>
+            <div class="segmented" id="statusFilter">
+              <button class="active" data-filter="all">全部 <span id="countAll">18</span></button>
+              <button data-filter="available">可预约 <span id="countAvailable">8</span></button>
+              <button data-filter="occupied">已占用 <span id="countOccupied">9</span></button>
+              <button data-filter="maintenance">维护中 <span id="countMaintenance">1</span></button>
+            </div>
+            <div class="map-legend">
+              <span><i class="legend-dot available"></i>可预约</span>
+              <span><i class="legend-dot occupied"></i>已入住</span>
+              <span><i class="legend-dot reserved"></i>已预订</span>
+              <span><i class="legend-dot maintenance"></i>维护中</span>
+            </div>
+          </div>
+
+          <div class="availability-strip">
+            <div class="availability-summary">
+              <div class="availability-ring" id="availabilityRing"><span id="availabilityPercent">44%</span></div>
+              <div>
+                <div class="availability-main"><strong id="availabilityCount">8</strong> / 18 个营位可预约</div>
+                <div class="availability-sub" id="availabilitySub">今日入园 7 辆 · 到店高峰 15:00–17:00</div>
+              </div>
+            </div>
+            <div class="availability-tip">
+              <svg><use href="#i-sun"></use></svg>
+              <span>周末预订率 <strong>86%</strong>，建议保留 2 个机动营位</span>
+            </div>
+          </div>
+
+          <div class="camp-map">
+            <div class="map-terrain" aria-hidden="true">
+              <div class="lake"><span>栖 野 湖</span></div>
+              <div class="path path-top"></div>
+              <div class="path path-bottom"></div>
+              <div class="tree-cluster tree-a">♣</div>
+              <div class="tree-cluster tree-b">♠</div>
+              <div class="tree-cluster tree-c">♣</div>
+              <div class="entrance-label"><span>主入口</span><i></i></div>
+              <div class="toilet-label"><span>卫浴</span><i></i></div>
+            </div>
+
+            <div class="site-zone zone-a">
+              <div class="zone-heading">
+                <div><span class="zone-index">01</span><h2>湖景营位</h2></div>
+                <span>临近湖岸 · 6 席</span>
+              </div>
+              <div class="site-grid" id="zoneA"></div>
+            </div>
+
+            <div class="site-zone zone-b">
+              <div class="zone-heading">
+                <div><span class="zone-index">02</span><h2>林间营位</h2></div>
+                <span>树荫覆盖 · 6 席</span>
+              </div>
+              <div class="site-grid" id="zoneB"></div>
+            </div>
+
+            <div class="site-zone zone-c">
+              <div class="zone-heading">
+                <div><span class="zone-index">03</span><h2>草坪营位</h2></div>
+                <span>开阔草坪 · 6 席</span>
+              </div>
+              <div class="site-grid" id="zoneC"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-arrivals">
+          <div class="page-intro-row">
+            <div>
+              <p class="intro-copy">按预计到达时间排序，点击任一住客即可生成入场说明。</p>
+            </div>
+            <div class="arrival-actions">
+              <div class="search-field">
+                <svg><use href="#i-search"></use></svg>
+                <input id="arrivalSearch" placeholder="搜索姓名、车牌或营位">
+              </div>
+              <input type="date" class="input date-input" id="arrivalDate">
+            </div>
+          </div>
+
+          <div class="arrival-stats">
+            <div class="arrival-stat"><span class="stat-icon amber"><svg><use href="#i-clock"></use></svg></span><div><strong id="statPending">5</strong><span>未到</span></div></div>
+            <div class="arrival-stat"><span class="stat-icon green"><svg><use href="#i-check"></use></svg></span><div><strong id="statArrived">2</strong><span>已到</span></div></div>
+            <div class="arrival-stat"><span class="stat-icon red"><svg><use href="#i-alert"></use></svg></span><div><strong id="statDelayed">1</strong><span>延迟</span></div></div>
+            <div class="arrival-stat wide"><span class="stat-icon blue"><svg><use href="#i-users"></use></svg></span><div><strong id="statGuests">21</strong><span>今日到店人数</span></div></div>
+          </div>
+
+          <div class="arrival-panel">
+            <div class="panel-head">
+              <div class="segmented tab-segment" id="arrivalTabs">
+                <button class="active" data-status="all">全部到店 <span id="tabAllCount">8</span></button>
+                <button data-status="scheduled">未到 <span id="tabPendingCount">5</span></button>
+                <button data-status="arrived">已到 <span id="tabArrivedCount">2</span></button>
+                <button data-status="delayed">延迟 <span id="tabDelayedCount">1</span></button>
+              </div>
+              <button class="btn btn-ghost small" id="printArrivalsBtn"><svg><use href="#i-print"></use></svg>打印到店单</button>
+            </div>
+            <div class="arrival-table">
+              <div class="arrival-table-head">
+                <span>预计到达 / 状态</span><span>住客与车辆</span><span>营位</span><span>人数</span><span>特殊需求</span><span></span>
+              </div>
+              <div id="arrivalList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-overview">
+          <div class="overview-hero">
+            <div>
+              <p class="eyebrow">今日营地状态</p>
+              <h2>山野有序，<br>待客从容。</h2>
+              <p>今日已有 8 组房车入园，下午 3 点后将进入到店高峰。还有 8 个营位可供临时预订。</p>
+              <button class="btn btn-light" data-go="map">查看营位图 <svg><use href="#i-arrow"></use></svg></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-sun"></div>
+              <div class="hero-mountain back"></div>
+              <div class="hero-mountain front"></div>
+              <div class="hero-trees">♠ ♣ ♠ ♣ ♠</div>
+              <div class="hero-van"><span></span><i></i><b></b></div>
+            </div>
+          </div>
+          <div class="overview-grid">
+            <button class="overview-card" data-go="map">
+              <span class="overview-icon"><svg><use href="#i-grid"></use></svg></span>
+              <span class="overview-kicker">营位状态</span>
+              <strong><span id="overviewAvailable">8</span><small>/ 18 可预约</small></strong>
+              <span class="overview-link">管理营位 <svg><use href="#i-arrow"></use></svg></span>
+            </button>
+            <button class="overview-card" data-go="arrivals">
+              <span class="overview-icon amber"><svg><use href="#i-arrival"></use></svg></span>
+              <span class="overview-kicker">今日到店</span>
+              <strong><span id="overviewArrivals">8</span><small>组住客</small></strong>
+              <span class="overview-link">接待向导 <svg><use href="#i-arrow"></use></svg></span>
+            </button>
+            <button class="overview-card" data-go="reservations">
+              <span class="overview-icon blue"><svg><use href="#i-calendar"></use></svg></span>
+              <span class="overview-kicker">未来 7 日</span>
+              <strong>72<small>% 预订率</small></strong>
+              <span class="overview-link">预约记录 <svg><use href="#i-arrow"></use></svg></span>
+            </button>
+          </div>
+          <div class="overview-bottom">
+            <div class="mini-panel">
+              <div class="mini-head"><h3>今日到店节奏</h3><span>每小时</span></div>
+              <div class="rhythm-chart" id="rhythmChart"></div>
+            </div>
+            <div class="mini-panel notes-panel">
+              <div class="mini-head"><h3>主理人备忘</h3><button class="text-btn" id="editNotesBtn"><svg><use href="#i-edit"></use></svg>编辑</button></div>
+              <div id="notesContent" class="notes-content"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-reservations">
+          <div class="page-intro-row">
+            <p class="intro-copy">查看、筛选并核验全部预约记录。</p>
+            <div class="arrival-actions">
+              <div class="search-field">
+                <svg><use href="#i-search"></use></svg>
+                <input id="reservationSearch" placeholder="搜索姓名、车牌或营位">
+              </div>
+              <button class="btn btn-primary" id="newReservationRecordsBtn"><svg><use href="#i-plus"></use></svg>新建预约</button>
+            </div>
+          </div>
+          <div class="reservation-panel">
+            <div class="reservation-table-head">
+              <span>预约编号</span><span>住客</span><span>入营日期</span><span>营位</span><span>车辆 / 人数</span><span>预计到达</span><span></span>
+            </div>
+            <div id="reservationList"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-guests">
+          <div class="placeholder-panel">
+            <div class="placeholder-mark"><svg><use href="#i-users"></use></svg></div>
+            <h2>住客档案</h2>
+            <p>预约完成后，住客信息会自动归档。你可以在这里快速查看回头客与特殊需求。</p>
+            <button class="btn btn-primary" data-go="reservations">查看预约记录</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div id="drawerContent"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span class="toast-icon"><svg><use href="#i-check"></use></svg></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

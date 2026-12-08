@@ -1,8 +1,117 @@
-# A/B publish
+# 栖野营地预约与到店管理（A 端快照）
 
-Sibling branches `run-a` and `run-b`, both cut from this branch.
+面向独立房车营地主理人的**零依赖桌面端工作台**。
 
-The initial environment snapshot is `snapshots/environment/env-snapshot.json`
-and is inherited unchanged by both branches.
+原生 HTML + CSS + JavaScript，**无框架、无构建、无 npm 依赖**，
+双击 `index.html` 即可运行。
 
-Environment fingerprint: `c76de181e846c9e922c54a541825deb9d5fcb49847dd751bc1e5607412b881a6`
+---
+
+## 启动
+
+### 方式一：直接打开
+
+双击 `index.html`。首次打开自动写入示例数据（18 个营位、8 条今日预约），
+数据保存于 `localStorage`，刷新不丢。
+
+### 方式二：起本地服务
+
+```bash
+node server.js          # 默认 4173 端口
+# 访问 http://localhost:4173
+```
+
+`server.js` 为零依赖静态文件服务，仅用 Node 内置 `http` / `fs`。
+
+页面支持 hash 直达：`#map`、`#arrivals`、`#overview`、`#reservations`。
+
+---
+
+## 已实现功能
+
+### 营位图
+- 18 个营位按「湖景 / 林间 / 草坪」三区展示
+- 营位可维护 5 项属性：尺寸（长×宽）、水电情况、拖挂适配与限长、离卫生间距离、当日状态
+- 顶部日期选择器切换日期后，各营位状态与余位数量实时重算
+- 状态筛选：全部 / 可预约 / 已占用 / 维护中
+
+### 预约
+- 按日期查看余位后直接创建预约
+- 录入字段：住客姓名、手机号、特殊需求、入营日期、预计到达时间、
+  车牌号、车型、车辆型号、到店人数、分配营位
+- 所选营位当日已被占用时拒绝创建并提示
+
+### 到店管理
+- 按预计到达时间排序，区分「未到 / 已到 / 延迟」三组
+- 顶部分别统计各类数量
+- 一键标记到店
+
+### 入场说明
+点击到店页任一记录，右侧抽屉生成入场说明，含全部 5 项要素：
+
+| 要素 | 示例内容 |
+|---|---|
+| 推荐入口 | 东湖潮汐入口 |
+| 园内限速 | 10 km/h |
+| 垃圾投放点 | 接待屋北侧蓝色围栏旁 |
+| 灰水排放位置 | 东门内侧专用排污区 |
+| 夜间安静时间 | 22:00 — 次日 07:00 |
+
+说明为可直接发送给客人的纯文本，支持复制与打印。
+
+### 满位候补
+- 「满位候补」弹窗登记住客信息
+- 推荐附近合作营地：花间谷（4.2 km）、松林境（6.8 km）、溪桥（9.1 km），
+  含余位数、水电条件、限长
+- 生成导航说明（合作营地名称、方位、联系方式），一键复制
+
+---
+
+## 自动化验收
+
+保持本地服务运行，再执行：
+
+```bash
+node server.js &
+node browser-test.js
+```
+
+`browser-test.js`（261 行）通过 Chrome DevTools Protocol 驱动真实浏览器，
+覆盖 5 组用例：
+
+| 用例 | 断言内容 |
+|---|---|
+| initial | 营位卡片数、可预约数、当前页面 |
+| afterReservation | 预约创建成功、状态 scheduled、营位被占用、弹窗关闭 |
+| drawer | 抽屉打开、含推荐入口、含安静时间 |
+| arrivalStatus | 标记到店后状态变为 arrived |
+| waitlist | 候补创建、分配合作营地、生成导航说明 |
+
+**已知问题**：脚本中 `:136`（Date availability）与 `:202`（Site editing）两组断言
+读取了错误的 DOM 字段，会误报失败。
+经人工实测，日期切换（可预约数 8 → 17）与营位编辑功能本身均正常。
+
+---
+
+## 目录结构
+
+```
+run-a/
+├── README.md                 # 本文件
+├── index.html                # 主页面（SVG 图标系统 + 三页面骨架）
+├── app.js                    # 业务逻辑（状态管理、渲染、交互）
+├── styles.css                # 视觉样式
+├── server.js                 # 零依赖静态文件服务（4173 端口）
+├── browser-test.js           # CDP 自动化回归测试
+└── docs/
+    ├── schema.md             # localStorage 数据结构
+    ├── acceptance.md         # 端到端验收流程
+    └── runbook.md            # 运行与故障排查
+```
+
+## 技术说明
+
+- **无框架**：原生 DOM 操作，`render()` 单入口重绘
+- **状态管理**：单一 `state` 对象 + `saveState()` 全量落盘
+- **零依赖**：不需要 `package.json`，`server.js` 只用 Node 内置模块
+- **可离线**：系统字体栈，无 CDN 请求

@@ -1,0 +1,76 @@
+{
+  "schema": "artifact-snapshot/v1",
+  "label": "A",
+  "branch": "run-a",
+  "base_branch": "main",
+  "base_commit": "1a1a6c8cb65ccc032d131b6dfbbbcccb65e653af",
+  "environment_snapshot": "snapshots/environment/env-snapshot.json",
+  "environment_blob": "714e580f9475a4112a6d92e62578b54ec03bbadb",
+  "repo": "736242160/AB",
+  "file_count": 9,
+  "artifact_hash": "dbc661f373e472dc4d9edf120aacf3e000428fe35ab43ecc046a68a80dc51843",
+  "archive": "artifact-A.zip",
+  "environment_fingerprint": "c76de181e846c9e922c54a541825deb9d5fcb49847dd751bc1e5607412b881a6",
+  "project_dependencies": {
+    "fingerprint": null,
+    "files": {
+      "package-lock.json": null,
+      "pnpm-lock.yaml": null,
+      "yarn.lock": null,
+      "requirements.txt": null,
+      "poetry.lock": null,
+      "Pipfile.lock": null,
+      "go.sum": null,
+      "Cargo.lock": null,
+      "packages.lock.json": null,
+      "composer.lock": null
+    }
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "size": 19385,
+      "sha256": "bfbb0a7ae3b9da7fc522b8aaefa94133fffa24fa0024d1d21ed1078e26e5321e"
+    },
+    {
+      "path": "app.js",
+      "size": 70588,
+      "sha256": "4234a4d73aefae80cfbc31af6d7862d85a2d7649f2ff84d7eec896a8fc07432e"
+    },
+    {
+      "path": "styles.css",
+      "size": 39843,
+      "sha256": "4863c06fff96976635f406da6423d4aa8fca1e67bba229274e324b83d98892d4"
+    },
+    {
+      "path": "server.js",
+      "size": 1204,
+      "sha256": "6e754874557591c54f55b662880488f12acdb7f69d3ef7f650c29ecd01ee62a3"
+    },
+    {
+      "path": "browser-test.js",
+      "size": 10694,
+      "sha256": "335ffbadeb44a128c73d872676eb8ad85c68d18745c339a0407db8bfaac0ddd3"
+    },
+    {
+      "path": "README.md",
+      "size": 4159,
+      "sha256": "158e64a878b3b1af04753a9b022364c2ce558a818e9ce037196f0aca9d0401b8"
+    },
+    {
+      "path": "docs/schema.md",
+      "size": 3423,
+      "sha256": "dd436843d89cda3ddf529fc1905ce63708db20c9f8ce1b836505abf7d17be27a"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "size": 3739,
+      "sha256": "0bb9096c204920a6f7878f77cdf8f1f15aef9a165ae7b4ef35749f70a0e590d3"
+    },
+    {
+      "path": "docs/runbook.md",
+      "size": 3032,
+      "sha256": "f3d3798b1ceadbbac3d98183835b6224d8f9992096024496921d2e9d93e714f5"
+    }
+  ]
+}
